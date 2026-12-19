@@ -34,7 +34,7 @@ Because App Control is a component of Windows Server 2025, deployment of its pol
 
   > [!CAUTION]
   > Flight-signed binaries aren't permitted. Failure to comply with this requirement results in the inability to start your device.
-- The OSConfig PowerShell module must be installed on your server device. See [Install the OSConfig PowerShell module](osconfig-how-to-configure-security-baselines.md#install-the-osconfig-powershell-module) for details.
+- The OSConfig PowerShell module must be installed on your server device. See [Install the OSConfig PowerShell module](/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines#install-the-osconfig-powershell-module) for details.
 - You must be running Windows 10 version 1909 or later on your client device, and have the [App Control Wizard](https://webapp-wdac-wizard.azurewebsites.net/) installed.
 
 > [!NOTE]
