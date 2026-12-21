@@ -57,7 +57,7 @@ fsutil wim queryFile C:\Windows\Notepad.exe
 To remove the WIM from backing files for volume C: and data source 2, type:
 
 ```
-fsutil wim removewims C: 2
+fsutil wim removewim C: 2
 ```
 
 ## Related links
