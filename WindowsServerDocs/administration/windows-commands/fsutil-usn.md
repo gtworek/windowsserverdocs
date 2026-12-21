@@ -104,7 +104,7 @@ fsutil usn readdata c:\temp\sample.txt
 To read the USN journal with a specific start USN, type:
 
 ```
-fsutil usn readjournal startusn=0xF00
+fsutil usn readjournal C: startusn=0xF00
 ```
 
 ## Related links
