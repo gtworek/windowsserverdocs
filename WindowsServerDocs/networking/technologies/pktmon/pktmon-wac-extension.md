@@ -5,6 +5,7 @@ ms.topic: how-to
 author: robinharwood
 ms.author: roharwoo
 ms.date: 10/27/2021
+ai-usage: ai-assisted
 ms.custom: sfi-image-nochange
 ---
 
@@ -22,10 +23,10 @@ Windows Admin Center is a locally-deployed, browser-based management tool that l
 - To use the tool, the target server needs to be running Windows Server 2019, version 1903 or later.
 - [Install Windows Admin Center](../../../manage/windows-admin-center/deploy/install.md).
 - Add a server to Windows Admin Center:
-  1. Click **+ Add** under **All Connections**.
+  1. Select **+ Add** under **All Connections**.
   2. Choose to add a Server Connection.
-  3. Type the name of the server and, if prompted, the credentials to use.
-  4. Click **Submit** to finish.
+  3. Enter the server name. If Windows Admin Center requests credentials, enter them.
+  4. Select **Submit** to finish.
 
 The server will be added to your connection list on the **Overview** page.
 
@@ -35,13 +36,13 @@ To get to the tool, navigate to the server that you created in the previous step
 
 ## Applying filters
 
-It's highly recommended to apply filters before starting any packet capture, because troubleshooting connectivity to a particular destination is easier when focusing on a single stream of packets. On the other hand, capturing all the network traffic can make the output too noisy to analyze. Accordingly, the extension guides you to the filters pane first before starting the capture. You can skip this step by clicking **Next** to start capturing without filters. The filters pane guides you to add filters in 3 steps.
+Apply filters before starting any packet capture. Troubleshooting connectivity to a particular destination is easier when you focus on a single stream of packets. On the other hand, capturing all the network traffic can make the output too noisy to analyze. Accordingly, the extension guides you to the filters pane first before starting the capture. You can skip this step by selecting **Next** to start capturing without filters. The filters pane guides you to add filters in three steps.
 
 1. Filtering by networking stack components
 
    If you want to capture traffic that passes through only specific component(s), the first step of the filters pane shows the networking stack layout so you can select the component(s) to filter by. This also is a great place to analyze and understand the layout of your machine's networking stack.
 
-   :::image type="content" source="media/filtering-by-networking-stack-components.png" alt-text="Example of filtering by networking stack components" border="true" lightbox="media/filtering-by-networking-stack-components.png":::
+   :::image type="content" source="media/filtering-by-networking-stack-components.png" alt-text="Screenshot of the Windows Admin Center PacketMon Components step, with two virtual machine network adapters selected." border="true" lightbox="media/filtering-by-networking-stack-components.png":::
 
 2. Filtering by packet parameters
 
@@ -51,29 +52,29 @@ It's highly recommended to apply filters before starting any packet capture, bec
    - To further filter TCP packets, an optional list of TCP flags to match can be provided. Supported flags are FIN, SYN, RST, PSH, ACK, URG, ECE, and CWR.
    - If the **encapsulation** box is checked, the tool applies the filter to encapsulated inner packets, in addition to the outer packet. Supported encapsulation methods are VXLAN, GRE, NVGRE, and IP-in-IP. Custom VXLAN port is optional, and defaults to 4789.
 
-   :::image type="content" source="media/filtering-by-packet-parameters.png" alt-text="Example of filtering by packet parameters" border="true" lightbox="media/filtering-by-packet-parameters.png":::
+   :::image type="content" source="media/filtering-by-packet-parameters.png" alt-text="Screenshot of the Windows Admin Center PacketMon Capture filters step, with protocol number 112 entered." border="true" lightbox="media/filtering-by-packet-parameters.png":::
 
 3. Filtering by packet flow status
 
    Packet Monitor will capture flowing and dropped packets by default. To capture only on dropped packets, select **Dropped Packets**.
 
-   :::image type="content" source="media/filtering-by-packet-flow-status.png" alt-text="Example of filtering by packet flow status" border="true" lightbox="media/filtering-by-packet-flow-status.png":::
+   :::image type="content" source="media/filtering-by-packet-flow-status.png" alt-text="Screenshot of the Windows Admin Center PacketMon Packets step, with All Packets selected." border="true" lightbox="media/filtering-by-packet-flow-status.png":::
 
    Afterwards, a summary of all the selected filter conditions are displayed for review. You will be able to retrieve that view after starting the capture through the **Capture Conditions** button.
 
-   :::image type="content" source="media/filters-review.png" alt-text="How to capture only dropped packets" border="true" lightbox="media/filters-review.png":::
+   :::image type="content" source="media/filters-review.png" alt-text="Screenshot of the Windows Admin Center PacketMon Review and Start step, summarizing protocol filter 112 and all packets." border="true" lightbox="media/filters-review.png":::
 
 ## Capture log
 
 The results are displayed in a table that shows the main parameters of the captured packets: Timestamp, Sources IP Address, Source Port, Destination IP Address, Destination Port, Ethertype, Protocol, TCP Flags, whether the packet was dropped, and the drop reason.
 
-   - The timestamp for each of these packets is also a hyperlink that will redirect you to a different page where you can find more information about the selected packet. See the Details Page section below.
+   - The timestamp for each packet is also a hyperlink that takes you to a different page where you can find more information about the selected packet. For more information, see [Details page](#details-page).
    - All dropped packets have a “True” value in the **Dropped** tab, a drop reason, and are displayed in red text to make them easier to pinpoint.
    - All the tabs can be sorted ascending and descending.
    - You can search for a value in any column in the log using the search bar.
    - You can restart the capture with same chosen filters using the **Restart** button.
 
-   :::image type="content" source="media/capture-log-result.png" alt-text="Example of capture log results table" border="true" lightbox="media/capture-log-result.png":::
+   :::image type="content" source="media/capture-log-result.png" alt-text="Screenshot of the Windows Admin Center PacketMon capture log showing packet rows, with dropped packets in red." border="true" lightbox="media/capture-log-result.png":::
 
 ## Details page
 
@@ -83,7 +84,7 @@ This page presents a snapshot of the packet as it flows by each component of the
    - When a snapshot is selected, more details about this specific snapshot are shown, including the raw packet headers.
    - All dropped packets have a “True” value in the **Dropped** tab, a drop reason, and are displayed in red text to make them easier to pinpoint.
 
-   :::image type="content" source="media/details-page.png" alt-text="Example of Details Page showing packet snapshots" border="true" lightbox="media/details-page.png":::
+   :::image type="content" source="media/details-page.png" alt-text="Screenshot of the Windows Admin Center Packet details page, with packet appearances and data for a dropped packet." border="true" lightbox="media/details-page.png":::
 
 ## Display filters
 
@@ -93,7 +94,7 @@ The display filters allow you to filter your log after capturing the packets. Fo
    - Display filters can be deleted and edited after applying them to change the view of the log.
    - Display filters are reversed in the saved logs.
 
-   :::image type="content" source="media/display-filters.png" alt-text="Display filters screen" border="true" lightbox="media/display-filters.png":::
+   :::image type="content" source="media/display-filters.png" alt-text="Screenshot of the Windows Admin Center PacketMon Display filters pane, with a source IP address filter entered." border="true" lightbox="media/display-filters.png":::
 
 ## Save feature
 
@@ -103,12 +104,12 @@ The save button allows you to save the log on your local machine, your remote ma
       - Etl format which can be analyzed using Microsoft Network Monitor. Note: Check this page for more information.
       - Text format which can be analyzed using any text editor like TextAnalysisTool.NET.
       - Pcapng format which can be analyzed using tools like Wireshark.
-      - Most of the Packet Monitor metadata will be lost during this conversion. [Check this page](pktmon-pcapng-support.md) for more information.
+      - Most of the Packet Monitor metadata is lost during this conversion. For more information, see [Convert Packet Monitor logs to pcapng format](pktmon-pcapng-support.md).
 
-   :::image type="content" source="media/packet-monitoring-save-feature.png" alt-text="Saving a local copy of the capture" border="true" lightbox="media/packet-monitoring-save-feature.png":::
+   :::image type="content" source="media/packet-monitoring-save-feature.png" alt-text="Screenshot of the Windows Admin Center PacketMon Save pane, with local and remote saving selected and available local formats." border="true" lightbox="media/packet-monitoring-save-feature.png":::
 
 ## Open feature
 
 The open feature will allow you to reopen any of the five last saved logs to analyze through the tool.
 
-   :::image type="content" source="media/open.png" alt-text="Opening a recent log" border="true" lightbox="media/open.png":::
+   :::image type="content" source="media/open.png" alt-text="Screenshot of the Windows Admin Center PacketMon Open pane showing five recently saved logs." border="true" lightbox="media/open.png":::

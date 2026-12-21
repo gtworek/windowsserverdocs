@@ -12,7 +12,7 @@ ms.date: 06/15/2026
 
 A security baseline is a recommended, role-aware collection of security settings that hardens the servers and virtual machines in your environment. Deploying the Windows Server 2025 security baseline gives you a comprehensive, standardized starting point that aligns with industry-standard security requirements, instead of configuring hundreds of settings by hand.
 
-OSConfig powers the baseline experience. To learn how OSConfig delivers and maintains security configuration across the device lifecycle, see [OSConfig overview](osconfig-overview.md).
+OSConfig powers the baseline experience. To learn how OSConfig delivers and maintains security configuration across the device lifecycle, see [OSConfig overview](/windows-server/security/osconfig/osconfig-overview).
 
 In this article, you install the OSConfig PowerShell module, apply the security baseline that matches your server's role, and verify, customize, and remove the baseline. OSConfig doesn't support versions of Windows Server earlier than Windows Server 2025.
 
@@ -440,4 +440,4 @@ The following example shows the Feedback Hub with the **Windows Server** categor
 
 ## Related content
 
-- [OSConfig overview](osconfig-overview.md)
+- [OSConfig overview](/windows-server/security/osconfig/osconfig-overview)
