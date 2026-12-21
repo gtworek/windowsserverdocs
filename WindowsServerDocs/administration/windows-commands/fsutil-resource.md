@@ -48,8 +48,8 @@ fsutil resource [stop] <rmrootpathname>
 | setlog | Changes the characteristics of a Transactional Resource Manager that is already running. |
 | growth | Specifies the amount by which the Transactional Resource Manager log can grow.<p>The growth parameter can be specified as follows:<ul><li>Number of containers, using the format: `<containers> containers`</li><li>Percentage, using the format: `<percent> percent`</li></ul> |
 | `<containers>` | Specifies the data objects that are used by the Transactional Resource Manager. |
-| maxextent | Specifies the maximum number of containers for the specified Transactional Resource Manager. |
-| minextent | Specifies the minimum number of containers for the specified Transactional Resource Manager. |
+| maxextents | Specifies the maximum number of containers for the specified Transactional Resource Manager. |
+| minextents | Specifies the minimum number of containers for the specified Transactional Resource Manager. |
 | mode `{full|undo}` | Specifies whether all transactions are logged ( **full**) or only rolled back events are logged (**undo**). |
 | rename | Changes the GUID for the Transactional Resource Manager. |
 | shrink | Specifies percentage by which the Transactional Resource Manager log can automatically decrease. |
